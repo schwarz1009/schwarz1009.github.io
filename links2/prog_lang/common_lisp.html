@@ -108,7 +108,11 @@ TRUE
 &gt; (add100 200)
 300
 </pre>
-<p>関数名に対応する関数オブジェクトを取得するには、特殊オペレータのfunctionを使う。quoteの省略形が'であるように、functionの省略形は#'となる。</p>
+<p>関数名に対応する関数オブジェクトを取得するには、特殊オペレータのfunctionを使う。quoteの省略形が'であるように、functionの省略形は#'となる。mapcarはリストの全要素に関数を実行するマッピング関数。</p>
+<pre class="prettyprint lang-lisp">
+&gt; (mapcar #'add100 '(1 2 3))
+(101 102 103)
+</pre>
 <p>無名関数はlambdaで宣言できる。</p>
 <pre class="prettyprint lang-lisp">
 (lambda (x) (+ x 500))
@@ -135,6 +139,7 @@ TRUE
 <div class="edit_date">
 <p>2023.09.09編集</p>
 <p>2023.11.01編集</p>
+<p>2026.12.03編集</p>
 </div>
 
 <h2>Common Lispの主な関数</h2>
