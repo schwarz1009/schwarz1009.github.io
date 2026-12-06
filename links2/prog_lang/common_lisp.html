@@ -314,9 +314,59 @@ TRUE
 (HOGE ARE 1 2 3 4)
 </pre>
 <p>実際にdefmacroでマクロを書く時にこの記法は多用するので、覚えておいて損はない。</p>
-<p>（<a href="https://www.amazon.co.jp/ANSI-Common-Lisp-%E3%82%B9%E3%82%BF%E3%83%B3%E3%83%80%E3%83%BC%E3%83%89%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88-%E3%82%B0%E3%83%AC%E3%82%A2%E3%83%A0/dp/4894714337">ANSI Common Lisp (スタンダードテキスト)</a>を参考に執筆しました。）</p>
+
+<p>後日注記：バッククォートの中でカンマを使うことで評価の保護を解除できる。たとえば、</p>
+<pre class="prettyprint lang-lisp">
+`(a b c d)
+</pre>
+<p>は</p>
+<pre class="prettyprint lang-lisp">
+'(a b c d)
+</pre>
+<p>と変わらない。このバッククォートは、</p>
+<pre class="prettyprint lang-lisp">
+(list 'a 'b 'c 'd)
+</pre>
+<p>を意味する。だが、カンマをつけることで、クォートによる評価の保護を解除できる。なので、</p>
+<pre class="prettyprint lang-lisp">
+`(a ,b c ,d)
+</pre>
+<p>は、</p>
+<pre class="prettyprint lang-lisp">
+(list 'a b 'c d)
+</pre>
+<p>を意味する。たとえば、引数にシンボルhogeを代入する場合、</p>
+<pre class="prettyprint lang-lisp">
+(defmacro hoge! (var)
+  (list 'setq var 'hoge))
+</pre>
+<p>と書くのと同じように、</p>
+<pre class="prettyprint lang-lisp">
+(defmacro hoge! (var)
+  `(setq ,var 'hoge))
+</pre>
+<p>と書くことができる。</p>
+<p>また、,@（カンマ・アット）はカンマと変わらないが、そのまま式を挿入せず、外部の一番外側の(～)を取り除いて切り貼り操作を行う。</p>
+<p>なので、</p>
+<pre class="prettyprint lang-lisp">
+(setq hoge '(1 2 3 4))
+</pre>
+<p>に対して</p>
+<pre class="prettyprint lang-lisp">
+`(a ,@hoge b c)
+</pre>
+<p>とすると、</p>
+<pre class="prettyprint lang-lisp">
+(a 1 2 3 4 b c)
+</pre>
+<p>となる。</p>
+<ul>
+<li><a href="https://www.asahi-net.or.jp/~kc7k-nd/onlispjhtml/macros.html">On Lisp --- マクロ</a></li>
+</ul>
+<p>（<a href="https://www.amazon.co.jp/ANSI-Common-Lisp-%E3%82%B9%E3%82%BF%E3%83%B3%E3%83%80%E3%83%BC%E3%83%89%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88-%E3%82%B0%E3%83%AC%E3%82%A2%E3%83%A0/dp/4894714337">ANSI Common Lisp (スタンダードテキスト)</a>と<a href="http://www.asahi-net.or.jp/~kc7k-nd/">On Lisp</a>を参考に執筆しました。）</p>
 <div class="edit_date">
 <p>2023.09.08</p>
+<p>2026.12.06編集</p>
 </div>
 
 <h2>スペシャル変数</h2>
