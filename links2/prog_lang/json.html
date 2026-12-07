@@ -39,11 +39,12 @@
 <p>以下は具体例。</p>
 <pre class="prettyprint lang-json">
 {
-    "Japan": [ "yen", 0.0062 ],
+    "Japan": { "yen": [ 0.0062, 1 ] },
     "EU": {
-        "Germany": [ "euro", 1.0851 ],
-        "UK": ["pound", 1.3013 ]
-    }
+        "Germany": { "euro": [ 1.0850, 174.1700 ] },
+        "UK": { "pound": [ 1.3011, 208.8400 ] }
+    },
+    "USA": { "dollar": [ 1, 160.5100 ] }
 }
 </pre>
 <p>詳しくは以下が参考になる。</p>
