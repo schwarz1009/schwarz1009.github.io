@@ -334,7 +334,7 @@ TRUE
 <pre class="prettyprint lang-lisp">
 (list 'a b 'c d)
 </pre>
-<p>を意味する。たとえば、引数にシンボルhogeを代入する場合、</p>
+<p>を意味する。たとえば、引数にシンボルhogeを代入するマクロを書きたい場合、</p>
 <pre class="prettyprint lang-lisp">
 (defmacro hoge! (var)
   (list 'setq var 'hoge))
@@ -344,7 +344,15 @@ TRUE
 (defmacro hoge! (var)
   `(setq ,var 'hoge))
 </pre>
-<p>と書くことができる。</p>
+<p>と書くことができる。これを</p>
+<pre class="prettyprint lang-lisp">
+(hoge! x)
+</pre>
+<p>と使う。マクロは以下のように展開される。</p>
+<pre class="prettyprint lang-lisp">
+(setq x 'hoge)
+</pre>
+<p>変数xにはシンボルHOGEが代入される。関数では変数xの値が引数に与えられてしまうため、破壊的に元の変数を書き換えられないので、マクロを使う。破壊的操作を行う時の慣習として!を付ける。</p>
 <p>また、,@（カンマ・アット）はカンマと変わらないが、そのまま式を挿入せず、一番外側の(～)を取り除いて切り貼り操作を行う。</p>
 <p>なので、</p>
 <pre class="prettyprint lang-lisp">
