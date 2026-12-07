@@ -90,7 +90,7 @@ npm install react
 <p>主要技術は、JSXとBabelによってHTMLタグをそのまま書けること、それからVirtual DOMという仮想的なDOMによりDOMを直接操作せず、更新部分だけをDOMで差分表示するため表示が高速になる。</p>
 <p>・スクリプトの言語にはtype="text/babel"を設定する。</p>
 <p>・基本のオブジェクトはReactオブジェクト。このオブジェクトから</p>
-<pre class="prettyprint">
+<pre class="prettyprint lang-js">
 var HogeComponent = React.createClass({
   displayName: 'hoge component',
   render: function() {
@@ -118,7 +118,7 @@ ReactDOM.render(
 
 <h2>Reactの具体例</h2>
 <p>以下はReactの具体例。</p>
-<pre class="prettyprint">
+<pre class="prettyprint lang-js">
 &lt;h1&gt;あなたのお気に入り情報&lt;/h1&gt;
 &lt;div id="personal_information"&gt;&lt;/div&gt;
 
@@ -142,7 +142,7 @@ ReactDOM.render(
 &lt;/script&gt;
 </pre>
 <p>コンポーネントの中にコンポーネントを入れ込むこともできる。また、export defaultでコンポーネントを分離できる。なので、</p>
-<pre class="prettyprint">
+<pre class="prettyprint lang-js">
 class YourName extends React.Component {
   render() {
     return (
@@ -154,7 +154,7 @@ class YourName extends React.Component {
 export default YourName;
 </pre>
 <p>同様に、</p>
-<pre class="prettyprint">
+<pre class="prettyprint lang-js">
 class FavoriteOS extends React.Component {
   render() {
     return (
@@ -166,7 +166,7 @@ class FavoriteOS extends React.Component {
 export default FavoriteOS;
 </pre>
 <p>同様に、</p>
-<pre class="prettyprint">
+<pre class="prettyprint lang-js">
 class FavoriteProglang extends React.Component {
   render() {
     return (
@@ -178,7 +178,7 @@ class FavoriteProglang extends React.Component {
 export default FavoriteProglang;
 </pre>
 <p>そして、</p>
-<pre class="prettyprint">
+<pre class="prettyprint lang-js">
 class Favorites extends React.Component {
   render() {
     return (
@@ -222,18 +222,18 @@ root.render(&lt;Favorites name="Assy" favorite_os="Gentoo Linux" favorite_progla
 <p>このほか、Stateを使うとその時の状態を保持することができる。</p>
 <p>PropsとStateを使うことで、さまざまなReactだけのアプリケーションが開発できる。</p>
 <p>たとえば、</p>
-<pre class="prettyprint">
+<pre class="prettyprint lang-js">
 this.setState({
   age: 18
 });
 </pre>
 <p>としたものを、</p>
-<pre class="prettyprint">
+<pre class="prettyprint lang-js">
 &lt;p&gt;{ this.state.age }&lt;/p&gt;
 </pre>
 <p>のように使う。</p>
 <p>現在のStateの値を使って新しい値を設定する場合は、以下のようにする。</p>
-<pre class="prettyprint">
+<pre class="prettyprint lang-js">
 this.setState((state) =&gt; ({
   msg: 'Hello, ' + state.msg
 }));
@@ -262,7 +262,7 @@ this.setState((state) =&gt; ({
 <p>また、これだけでは、ユーザーインターフェースの表示はできても、ユーザーからのクリックなどのイベントに対応することができない。</p>
 <p>そのため、イベントを用いてユーザーの操作に対応した処理を書くことができる。</p>
 <p>まず、イベントハンドラ関数を作る。これはReactのクラス定義の中にhandleOnClick()関数などを記述する。名前はイベント名のOnClickの前にhandleを付けるのが一般的。</p>
-<pre class="prettyprint">
+<pre class="prettyprint lang-js">
 class FugaComponent extends React.Component {
   handleOnClick(e) {
     // ここでクリック時に行われる処理を書く
@@ -270,13 +270,13 @@ class FugaComponent extends React.Component {
 }
 </pre>
 <p>次に、画面からこの関数を実行できるように、onClickイベントにこの関数を指定する。</p>
-<pre class="prettyprint">
+<pre class="prettyprint lang-js">
 &lt;input type="button" value="クリックしてね" onClick={ this.handleOnClick } /&gt;
 </pre>
 <p>onClick以外にも、フォームが変更された時を意味するonChangeなどのイベントがある。</p>
 <p>こうすることで、ユーザーのイベントに対応したReactアプリケーションを記述できる。</p>
 <p>たとえば、</p>
-<pre class="prettyprint">
+<pre class="prettyprint lang-js">
 class FugaComponent extends React.Component {
   constructor(props) {
     super(props);
@@ -311,12 +311,12 @@ class FugaComponent extends React.Component {
 
 <h2>スタイルの適用</h2>
 <p>Reactでは、タグに</p>
-<pre class="prettyprint">
+<pre class="prettyprint lang-js">
 &lt;div className="hoge"&gt;
 </pre>
 <p>のようにclassNameでCSSのクラスを指定します。</p>
 <p>あるいは、直接スタイルを指定するには</p>
-<pre class="prettyprint">
+<pre class="prettyprint lang-js">
 &lt;div style={{ textAlign: "center" }}&gt;
 </pre>
 <p>のように二重波カッコ{{}}で指定します。text-alignではなくtextAlignと書くことに注意。</p>
@@ -358,7 +358,7 @@ class FugaComponent extends React.Component {
 
 <h2>コード例（AIが作成）</h2>
 <p>以下はGoogleのAIが記述した、ReactでREST APIからJSONを取得して表示する例。</p>
-<pre class="prettyprint">
+<pre class="prettyprint lang-js">
 import React, { useState, useEffect } from 'react';
 // axiosを使う場合は import axios from 'axios'; も追加
 
@@ -405,7 +405,7 @@ function App() {
 export default App;
 </pre>
 <p>あるいは、</p>
-<pre class="prettyprint">
+<pre class="prettyprint lang-js">
 import React, { useState, useEffect } from 'react';
 
 function UserList() {
@@ -450,7 +450,7 @@ function UserList() {
 export default UserList;
 </pre>
 <p>以上のコードはfetchを使っているが、より高機能なaxiosを使うこともできる。以下はfetchUsers()関数をaxiosで書き換えた例。</p>
-<pre class="prettyprint">
+<pre class="prettyprint lang-js">
 // import axios from 'axios'; // 追記
 
 // fetchUsers関数の内部をaxiosで書き換え
