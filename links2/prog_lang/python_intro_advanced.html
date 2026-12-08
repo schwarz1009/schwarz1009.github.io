@@ -102,6 +102,28 @@
 <p>2026.11.20編集</p>
 </div>
 
+<h2>UNIXコマンドを実行する</h2>
+<p>PythonでUNIXコマンドを実行するには、os.systemあるいはsubprocessモジュールを使う。以下はrsyncコマンドを実行する例。</p>
+<pre class="prettyprint">
+import subprocess
+
+result = subprocess.run(
+    ["rsync", "-av", "src/", "dst/"],
+    capture_output=True,
+    text=True,
+    check=True,
+)
+print(result.stdout)
+</pre>
+<p>（以上はGoogleのAIが書いたサンプルコードです。）</p>
+<ul>
+<li><a href="https://wpmm.jp/blog/python-subprocess-quoting-timeout-exit-code/">Python から外部コマンドを呼ぶときの落とし穴 — クォート・タイムアウト・終了コード ｜ WP メンテナンスマネージャー</a></li>
+<li><a href="https://www.sejuku.net/blog/65485">【python】os.systemはもう古い!?subprocessでコマンドを実行しよう! | 侍エンジニアブログ</a></li>
+</ul>
+<div class="edit_date">
+<p>2026.12.08</p>
+</div>
+
 <h2>C/C++でモジュールを作る方法</h2>
 <p>PythonのモジュールをC/C++で書くと高速になる場合があります。以下に、C/C++でモジュールを作るための公式のチュートリアルとリファレンスがあります。</p>
 <ul>
