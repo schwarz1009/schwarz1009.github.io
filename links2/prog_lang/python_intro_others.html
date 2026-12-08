@@ -152,7 +152,39 @@ return Thought(
 </div>
 
 <h2>async/await</h2>
+<p>以下はasync/awaitを使った非同期関数の例。</p>
+<pre class="prettyprint">
+import asyncio
+
+async def funcA():
+    # funcAでやりたい処理を書く
+    print("Hoge1")
+    await asyncio.sleep(10)
+    print("Hoge2")
+
+async def funcB():
+    # funcBでやりたい処理を書く
+    print("Fuga1")
+    await asyncio.sleep(10)
+    print("Fuga2")
+
+async def main():
+    taskA = asyncio.create_task(funcA())
+    taskB = asyncio.create_task(funcB())
+    await asyncio.gather(taskA, taskB)
+
+asyncio.run(main())
+</pre>
+<p>funcA()とfuncB()は非同期で並列実行される。</p>
+<p>詳しくは以下の記事が参考になる。</p>
+<ul>
+<li><a href="https://qiita.com/everylittle/items/57da997d9e0507050085">[Python] asyncioに入門してみたメモ #非同期処理 - Qiita</a></li>
+<li><a href="https://zenn.dev/headwaters/articles/9e96d6360be2b8">初心者でも分かるPythonのasyncio入門：async/awaitを料理で理解する非同期まとめ - Zenn</a></li>
+</ul>
 <p>asyncioを用いたasync/awaitについては<a href="parallel.html">並列処理</a>を参照のこと。</p>
+<div class="edit_date">
+<p>2026.12.08編集</p>
+</div>
 
 <h1>その他</h1>
 <h2>eval, exec, compile, breakpoint関数</h2>
