@@ -96,10 +96,37 @@ class Hoge:
     bar: int = 0
 </pre>
 <p>__init__は自動的に作成される。</p>
+<p>後日注記：たとえば、</p>
+<pre class="prettyprint">
+@dataclass
+class Thought:
+    content: str
+    source: str = "internal"
+    importance: float = 0.5
+    confidence: float = 0.5
+</pre>
+<p>というデータクラスがあった場合、</p>
+<pre class="prettyprint">
+return Thought(
+    content=(
+        "私は以前、"
+        + memory["content"]
+        + "という経験をした。"
+        "今の自分にどのような意味があるだろう？"
+    ),
+    source="memory",
+    importance=memory["importance"],
+    confidence=0.8
+)
+</pre>
+<p>のように使う。コードの全体は<a href="../programs/robot.html">ロボット</a>を参照のこと（ChatGPTに書いてもらったコードです）。</p>
 <ul>
 <li><a href="https://docs.python.org/ja/3/library/dataclasses.html">dataclasses --- データクラス &#8212; Python 3.10.0b2 ドキュメント</a></li>
 <li><a href="https://myenigma.hatenablog.com/entry/2020/03/07/171015">Python3.7で導入されたdataclass入門 - MyEnigma</a></li>
 </ul>
+<div class="edit_date">
+<p>2026.12.08編集</p>
+</div>
 
 <h2>assert文</h2>
 <p>assert文については<a href="debug.html">デバッグ</a>を参照のこと。</p>
