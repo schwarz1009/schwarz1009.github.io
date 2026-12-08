@@ -170,6 +170,51 @@ conda install -y matplotlib
 <p>2026.02.19編集</p>
 </div>
 
+<h2>urllibの使い方</h2>
+<p>urllibを用いて、GETリクエストでページを取得するには以下のようにする。</p>
+<pre class="prettyprint">
+import urllib.error
+import urllib.parse
+import urllib.request
+
+params = urllib.parse.urlencode({"q": "python"})
+url = f"https://example.com?{params}"
+
+try:
+    with urllib.request.urlopen(url, timeout=10) as res:
+        html = res.read().decode("utf-8")
+        print(res.status, len(html))
+except urllib.error.HTTPError as e:
+    print("HTTPエラー:", e.code, e.reason)
+except urllib.error.URLError as e:
+    print("URL・接続エラー:", e.reason)
+</pre>
+<p>また、POSTリクエストでデータを送信するには以下のようにする。</p>
+<pre class="prettyprint">
+import urllib.parse
+import urllib.request
+
+data = urllib.parse.urlencode({"name": "taro"}).encode("utf-8")
+req = urllib.request.Request(
+    "https://example.com",
+    data=data,
+    headers={"User-Agent": "Mozilla/5.0"},
+    method="POST",
+)
+
+with urllib.request.urlopen(req, timeout=10) as res:
+    print(res.read().decode("utf-8"))
+</pre>
+<p>（以上はGoogleのAIが書いたサンプルコードです。）</p>
+<ul>
+<li><a href="https://qiita.com/rmanzoku/items/3bf4eb2b8b499ecb3dcf">Python3でurllibを使う #Python3 - Qiita</a></li>
+<li><a href="https://docs.python.org/ja/3/howto/urllib2.html">urllib パッケージを使ってインターネット上のリソースを取得するには — Python 3.15.2 ドキュメント</a></li>
+<li><a href="https://docs.python.org/ja/3.8/library/urllib.html">urllib --- URL を扱うモジュール群 — Python 3.8.20 ドキュメント</a></li>
+</ul>
+<div class="edit_date">
+<p>2026.12.08</p>
+</div>
+
 <h1>画像処理</h1>
 <h2>Pillowライブラリ</h2>
 <p>Pythonで画像処理を行うには、Pillowというライブラリが使えます。画像を読み書きしたり、編集して作成したりすることができます。</p>
