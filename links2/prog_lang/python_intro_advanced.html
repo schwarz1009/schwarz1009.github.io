@@ -115,26 +115,19 @@ result = subprocess.run(
 )
 print(result.stdout)
 </pre>
-<p>以下はSSH接続する例。</p>
+<p>以下はSSH接続した上でrsyncを実行してリモート環境とローカル環境を同期する例（リモート→ローカル）。</p>
 <pre class="prettyprint">
 import subprocess
 
 cmd = [
     "rsync",
     "-avz",
-    "-e",
-    "ssh -i ~/.ssh/id_ed25519 -p 2222",
-    "/local/dir/",
+    "-e", "ssh -i /home/user/.ssh/id_rsa -p 22",
     "user@example.com:/remote/dir/",
+    "/local/dir/",
 ]
 
-result = subprocess.run(
-    cmd,
-    capture_output=True,
-    text=True,
-    check=True,
-    timeout=300,
-)
+result = subprocess.run(cmd, text=True, capture_output=True, check=True)
 print(result.stdout)
 </pre>
 <p>（以上はGoogleのAIが書いたサンプルコードです。）</p>
